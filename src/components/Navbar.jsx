@@ -28,7 +28,7 @@ const Navbar = () => {
             <a
               key={label}
               href=""
-              className="text-[16px] font-normal hover:text-[20px] leading-[100%] text-[#000000]"
+              className="text-[16px] font-normal  leading-[100%] text-[#000000]"
             >
               {label}
             </a>
