@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  font-family: "Inter Tight", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  /* Colors */
+  --color-primary: #ed1c25;
+  --color-secondary: #ededed;
+  --color-ternary: #f2f2f2;
+  --color-quadratic: #e3e3e3;
+  --color-black: #000000;
+  --color-gray: #4a4f4b;
+  --color-linear: #000000;
+  --color-gradient: #494949;
+
+  /* Line Heigth */
+  --leading-100: 100%;
+  --leading-110: 110%;
+  --leading-120: 120%;
+  --leading-130: 130%;
+  --leading-140: 140%;
+  --leading-150: 150%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+li {
+  position: relative;
+  width: fit-content;
+}
+
+li:hover {
+  color: var(--color-primary);
+}
+
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+li:hover::before {
+  width: 100%;
+}
+
+::selection {
+  color: white;
+  background-color: var(--color-primary);
+}
+
+.swiper-pagination {
+  display: flex !important;
+  gap: 10px !important;
+  justify-content: center !important;
+  bottom: 10px !important;
+}
+
+.swiper-pagination-bullet {
+  max-width: 212px !important;
+  width: 100% !important;
+  height: 6px !important;
+  border-radius: 32px !important;
+  background: white !important;
+  overflow: hidden;
+  position: relative;
+}
+
+.swiper-pagination-bullet-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--color-primary);
+  border-radius: 10px;
+  animation: progress 3s linear forwards;
+}
+
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  width: 6px;
+
+  background-color: var(--color-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: white;
+  height: 6px;
+  border-radius: 4px;
+}
+
+@media (max-width: 1024px) {
+  .menu {
+    position: fixed;
+    height: 100%;
+    width: 100vw;
+    display: flex;
+    top: 0;
+    align-items: center;
+    justify-content: center;
+    left: 0;
+    gap: 10px;
+    background: white;
+    color: black;
+    transform: translateX(200%);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .menu.show {
+    transform: translateX(0%);
+    display: flex;
+    flex-direction: column;
+  }
 }
